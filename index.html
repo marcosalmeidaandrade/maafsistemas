@@ -115,6 +115,7 @@
       APP_ICON_URL: "/somentelogo.png",
       WHATSAPP_NUMBER: "5522981391262",
       TELEFONE_FORMATADO: "(22) 98139-1262",
+      EMAIL_CONTATO: "marcos@maafsistemas.com.br",
       CIDADE_REGIAO: "Itaperuna - RJ e Atendimento Remoto para todo o Brasil",
       INATIVIDADE_MINUTOS: 15,
 
@@ -616,6 +617,23 @@
               </div>
 
               <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#00d4ff]/15 text-[#00d4ff] flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs text-sky-200/70">E-mail Oficial MAAF SISTEMAS</p>
+                  <div class="flex flex-wrap items-center gap-2.5 mt-0.5">
+                    <a id="directEmailLink" href="mailto:marcos@maafsistemas.com.br" class="font-bold text-white hover:text-[#00d4ff] transition-colors break-all">
+                      <span id="displayEmailText">marcos@maafsistemas.com.br</span>
+                    </a>
+                    <button type="button" onclick="copyContactEmail()" class="px-2.5 py-1 rounded-lg border border-[#00d4ff]/40 bg-[#00d4ff]/10 hover:bg-[#00d4ff]/20 text-[#00d4ff] text-[11px] font-bold cursor-pointer">
+                      Copiar
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-[#0066ff]/20 text-[#38bdf8] flex items-center justify-center shrink-0">
                   <i data-lucide="globe" class="w-5 h-5"></i>
                 </div>
@@ -694,7 +712,7 @@
           </div>
         </div>
         <p class="text-center sm:text-left">
-          Sistemas Web Sob Medida • 100% em Nuvem • (22) 98139-1262
+          Sistemas Web Sob Medida • 100% em Nuvem • (22) 98139-1262 • <a href="mailto:marcos@maafsistemas.com.br" class="text-[#00d4ff] hover:underline">marcos@maafsistemas.com.br</a>
         </p>
         <div class="flex items-center gap-4">
           <p>&copy; <span id="currentYear"></span> MAAF SISTEMAS.</p>
@@ -749,7 +767,7 @@
             <span class="font-display font-extrabold text-[10px] tracking-[0.14em] text-[#00d4ff] mt-0.5">SISTEMAS</span>
           </div>
         </div>
-        <p>Sistemas Web Sob Medida • 100% em Nuvem • (22) 98139-1262</p>
+        <p>Sistemas Web Sob Medida • 100% em Nuvem • (22) 98139-1262 • marcos@maafsistemas.com.br</p>
         <button onclick="closeCaseDetail()" class="text-[#00d4ff] hover:underline cursor-pointer">Ver todos os cases</button>
       </div>
     </footer>
@@ -1413,7 +1431,7 @@
         <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#081c3a] border border-sky-200 dark:border-sky-900 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 class="text-lg font-extrabold text-[#081c3a] dark:text-white">Quer um sistema web sob medida para o seu ramo?</h3>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-sky-200/70">Fale com a MAAF SISTEMAS pelo WhatsApp (22) 98139-1262 e agende uma demonstração.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-sky-200/70">Fale com a MAAF SISTEMAS pelo WhatsApp (22) 98139-1262 ou e-mail marcos@maafsistemas.com.br e agende uma demonstração.</p>
           </div>
           <button type="button" onclick="requestSimilarCase()"
             class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#0066ff] to-[#00b8ff] hover:from-[#0050cc] hover:to-[#0099ff] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
@@ -2080,6 +2098,16 @@
     document.getElementById("currentYear").textContent = new Date().getFullYear();
     document.getElementById("locationText").textContent = CONFIG.CIDADE_REGIAO;
     document.getElementById("displayPhoneText").textContent = CONFIG.TELEFONE_FORMATADO;
+    document.getElementById("displayEmailText").textContent = CONFIG.EMAIL_CONTATO;
+    document.getElementById("directEmailLink").href = `mailto:${CONFIG.EMAIL_CONTATO}`;
+
+    function copyContactEmail() {
+      navigator.clipboard?.writeText(CONFIG.EMAIL_CONTATO).then(() => {
+        showToast("E-mail copiado: " + CONFIG.EMAIL_CONTATO);
+      }).catch(() => {
+        showToast(CONFIG.EMAIL_CONTATO);
+      });
+    }
 
     const defaultMsg = encodeURIComponent("Olá! Vim pelo site da MAAF SISTEMAS e gostaria de saber mais sobre um sistema web personalizado.");
     const waBaseUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${defaultMsg}`;
@@ -2209,3 +2237,6 @@
   </script>
 </body>
 </html>
+```[cite: 14, 15]
+
+<FollowUp label="Quer conferir onde ficou o e-mail após o deploy?" query="Me mostre onde conferir a exibição de marcos@maafsistemas.com.br no site após publicar na Vercel."/>
